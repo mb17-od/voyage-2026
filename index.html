@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feuille de Route Finale : Perpignan ➔ Sidi Slimane (Aller & Retour)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #151c2c;
+            --bg-card-hover: #1e293b;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Nav Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 15px 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 22px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Stop Cards List */
+        .stop-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .stop-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stop-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-right: 12px;
+        }
+
+        .stop-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .gps-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .gps-text {
+            font-family: monospace;
+            color: var(--accent-green);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .gps-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #4285F4;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .action-list {
+            margin-left: 20px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .action-list li {
+            margin-bottom: 6px;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .tag-green { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .tag-red { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .tag-orange { background: rgba(245, 158, 11, 0.2); color: var(--accent-orange); }
+        .tag-blue { background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">📋 Feuille de Route Officielle & Guide d'Action</div>
+        <h1>Plan d'Arrêts Précis : Perpignan ➔ Sidi Slimane</h1>
+        <p class="subtitle">Liste chronologique complète de tous les arrêts, adresses GPS à copier dans votre téléphone et consignes à effectuer.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- MENU DÉROULANT INTERACTIF (MOBILE & DESKTOP) -->
+        <div class="nav-tabs-wrapper" style="margin-bottom: 25px;">
+            <label for="section-select" style="display: block; font-weight: 700; color: var(--accent-blue); margin-bottom: 8px; font-size: 0.95rem;">
+                📌 Choisir la Section du Guide :
+            </label>
+            <select id="section-select" onchange="showTab(this.value)" style="width: 100%; padding: 14px 18px; background: var(--bg-card); color: var(--text-main); border: 2px solid var(--accent-blue); border-radius: var(--radius-md); font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25); outline: none;">
+                <option value="aller-tab">🔵 Voyage ALLER (31 Juillet / 1er Août)</option>
+                <option value="retour-tab">🔴 Voyage RETOUR (Fin Août - Seul)</option>
+                <option value="checklist-tab">📋 Checklist Papiers & Voiture (308)</option>
+                <option value="ferry-tab">🎟️ Billet Ferry Confirmé (DFP199205081)</option>
+                <option value="danger-tab">🚨 Sécurité & Zones à Risque</option>
+            </select>
+        </div>
+
+        <!-- SECTION VOYAGE ALLER -->
+        <div id="aller-tab" class="tab-content">
+            
+            <h2 style="color: var(--accent-blue); margin-bottom: 20px;">🔵 VOYAGE ALLER : Perpignan ➔ Sidi Slimane (2 Conducteurs)</h2>
+
+            <!-- ARRÊT 1 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">1</span>
+                        <span class="stop-title">Départ de Perpignan</span>
+                    </div>
+                    <span class="tag tag-green">Ven 31/07 - 14h00</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Perpignan</span></div>
+                    <a href="https://www.google.com/maps/search/Perpignan" target="_blank" class="gps-btn">🧭 Ouvrir Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>✅ Faire le plein complet de gazole à Perpignan.</li>
+                    <li>✅ Vérifier la pression des 4 pneus à froid (2.4 bars avant / 2.5 bars arrière chargé).</li>
+                    <li>✅ Vérifier le niveau d'huile moteur et liquide de refroidissement sur la Peugeot 308.</li>
+                    <li>✅ Vérifier que les passeports de Mohammed et d'Hamza sont bien dans le sac de bord.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 2 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">2</span>
+                        <span class="stop-title">Aéroport de Barcelone Terminal 2 (Récupération Hamza)</span>
+                    </div>
+                    <span class="tag tag-green">Ven 31/07 - 16h15</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Aeroport de Barcelona-El Prat T2</span></div>
+                    <a href="https://www.google.com/maps/search/Aeroport+de+Barcelona-El+Prat+T2" target="_blank" class="gps-btn">🧭 Ouvrir Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>💡 <strong>Astuce Parking Gratuit :</strong> Gare-toi 5 min dans la zone industrielle Mas Blau juste à côté. Hamza t'appelle quand il sort avec ses bagages (vol 16h15), et tu le récupères au trottoir "Départs" sans payer le parking !</li>
+                    <li>✅ Charger les bagages d'Hamza dans le coffre.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 3 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">3</span>
+                        <span class="stop-title">Pause Shopping & Courses Mercadona (CC Ànecblau)</span>
+                    </div>
+                    <span class="tag tag-blue">Ven 31/07 - 16h30 à 18h30</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Centre Comercial Anecblau, Castelldefels</span></div>
+                    <a href="https://www.google.com/maps/search/Centre+Comercial+Anecblau+Castelldefels" target="_blank" class="gps-btn">🧭 Ouvrir Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>🛒 <strong>Chez Mercadona :</strong> Acheter 1 pack d'eau minérale (6x1.5L), Red Bull / Monster, sandwichs, pain, charcuterie, fromage, biscuits et chewing-gums.</li>
+                    <li>👗 <strong>Shopping :</strong> Faire un tour dans les boutiques (Zara, Lefties, H&M...).</li>
+                    <li>🚗 <strong>Peugeot 308 :</strong> Laisser reposer et refroidir le moteur au parking couvert pendant 2 heures.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 4 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">4</span>
+                        <span class="stop-title">Station 1 : Plenergy Vinaròs II (Plein Gazole Low-Cost N-340)</span>
+                    </div>
+                    <span class="tag tag-orange">Ven 31/07 - ~21h30</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>Lien Direct Google Maps :</strong> <span class="gps-text">Plenergy Vinaròs II</span></div>
+                    <a href="https://maps.app.goo.gl/FWzicjj1e9ZN3L3Q9" target="_blank" class="gps-btn">🧭 Ouvrir la Station Exacte sur Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>⛽ <strong>Plein Gazole 1 :</strong> Remettre environ 20 Litres au tarif le plus bas (station au bord de la N-340 sans entrer en ville).</li>
+                    <li>🔄 <strong>Changement de Pilote :</strong> Hamza prend le volant.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 5 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">5</span>
+                        <span class="stop-title">Station 2 : Repsol Librilla (A-7 PK 591.5 - Station Sécurisée 24/24)</span>
+                    </div>
+                    <span class="tag tag-green">Sam 01/08 - ~00h30</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Estacion de Servicio Repsol Librilla A-7 PK 591</span></div>
+                    <a href="https://maps.app.goo.gl/EwtVW2SBmupru1pK6" target="_blank" class="gps-btn">🧭 Ouvrir la Station Exacte sur Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>🚨 <strong>RÈGLE D'OR PAIEMENT :</strong> Ne JAMAIS insérer ou donner sa carte physique. <strong>PAYER EN ESPÈCES 💶 OU SANS CONTACT VIA TÉLÉPHONE (Apple Pay / Google Pay) 📱</strong> pour éviter tout risque de clonage !</li>
+                    <li>☕ Pause café chaud / eau + passage aux toilettes sur aire Repsol très bien notée (4.0/5 sur 924 avis) ouverte 24h/24.</li>
+                    <li>🔒 Verrouiller les portières de la 308 manuellement.</li>
+                    <li>🔄 <strong>Changement de Pilote :</strong> Mohammed prend le volant.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 6 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">6</span>
+                        <span class="stop-title">Station 3 : Gasolinera Campoejido Cuatro Vientos (A-7 Sortie 406 - Pause Sieste 24/24)</span>
+                    </div>
+                    <span class="tag tag-red">Sam 01/08 - ~03h30</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>Lien Direct Google Maps :</strong> <span class="gps-text">Campoejido Cuatro Vientos (Ouvert 24h/24)</span></div>
+                    <a href="https://maps.app.goo.gl/ES3QnAKhdqoZxmLSA" target="_blank" class="gps-btn">🧭 Ouvrir la Station Exacte sur Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>😴 <strong>PAUSE SIESTE OBLIGATOIRE DE 45 MIN :</strong> Station ouverte 24h/24 (Note 4.4/5). Dormir dans la voiture sur le grand parking surveillé d'autoroute.</li>
+                    <li>🔄 <strong>Changement de Pilote :</strong> Hamza prend le volant.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 7 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">7</span>
+                        <span class="stop-title">Station 4 : BP Miramar Benalmádena (A-7 Salida 222 - Dernier Plein 24/24)</span>
+                    </div>
+                    <span class="tag tag-orange">Sam 01/08 - ~06h30</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>Lien Direct Google Maps :</strong> <span class="gps-text">BP Miramar Benalmádena</span></div>
+                    <a href="https://maps.app.goo.gl/14tjqABq4oByk3er6" target="_blank" class="gps-btn">🧭 Ouvrir la Station Exacte sur Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>🥐 Petit-déjeuner chaud (café / viennoiseries) au lever du jour (station 24h/24 très accueillante).</li>
+                    <li>⛽ <strong>Plein Gazole 2 :</strong> Remettre environ 30 Litres pour arriver avec plus d'un demi-plein au Maroc.</li>
+                    <li>🔄 <strong>Changement de Pilote :</strong> Mohammed prend le volant pour l'arrivée au port d'Algésiras.</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 8 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">8</span>
+                        <span class="stop-title">Gare Maritime du Port d'Algésiras (Check-in Ferry)</span>
+                    </div>
+                    <span class="tag tag-green">Sam 01/08 - 11h00 (Guichet ferme 13h45)</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Estacion Maritima Puerto de Algeciras</span></div>
+                    <a href="https://www.google.com/maps/search/Estacion+Maritima+Puerto+de+Algeciras" target="_blank" class="gps-btn">🧭 Ouvrir Maps</a>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <a href="https://www.youtube.com/results?search_query=embarquement+ferry+algeciras+tanger+med+voiture" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #FF0000; color: white; padding: 10px 18px; border-radius: var(--radius-md); text-decoration: none; font-weight: 700; font-size: 0.9rem;">
+                        🎥 Regarder la Vidéo YouTube : Embarquement Voiture Port Algésiras 🍿
+                    </a>
+                </div>
+
+                <ul class="action-list">
+                    <li>🎟️ Entrer dans le grand hall et aller au guichet <strong>Naviera Armas (Local A-3)</strong>.</li>
+                    <li>📄 Présenter la référence <strong>DFP199205081</strong> pour retirer les cartes d'embarquement physiques + le macaron voiture.</li>
+                    <li>🚗 Suivre les voies de pré-embarquement "Tanger Med / Marhaba".</li>
+                </ul>
+            </div>
+
+            <!-- ARRÊT 9 -->
+            <div class="stop-card" style="border-color: var(--accent-green);">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">9</span>
+                        <span class="stop-title">Traversée en Ferry (*Volcán de Tamasite*) & Contrôle Police à Bord</span>
+                    </div>
+                    <span class="tag tag-blue">Sam 01/08 - 14h45 ➔ 15h15</span>
+                </div>
+                
+                <div style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--accent-green); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <strong style="color: var(--accent-green); font-size: 1.05rem;">⚡ ACTION OBLIGATOIRE ET IMMÉDIATE DÈS L'EMBARQUEMENT :</strong><br>
+                    <ol style="margin-left: 20px; margin-top: 8px; color: #cbd5e1; font-size: 0.95rem;">
+                        <li><strong>1. Ne perdez pas 1 seconde :</strong> Dès que la Peugeot 308 est garée en cale, montez immédiatement au salon principal du bateau.</li>
+                        <li><strong>2. Repérez le Bureau de la Police Marocaine :</strong> Les agents de police marocains sont installés à un guichet dans le salon pour faire le contrôle d'immigration <em>pendant la traversée</em>.</li>
+                        <li><strong>3. Remplissez la fiche blanche :</strong> Munissez-vous de vos passeports + la petite fiche d'entrée blanche remplie à la main.</li>
+                        <li><strong>4. Évitez 1h30 de file d'attente :</strong> En y allant dans les premiers, vous êtes tamponnés en 3 minutes et vous pouvez vous reposer le reste du trajet au lieu de passer 1h30 debout dans la queue !</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- ARRÊT 10 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">10</span>
+                        <span class="stop-title">Arrivée Finale à Sidi Slimane !</span>
+                    </div>
+                    <span class="tag tag-green">Sam 01/08 - ~18h30 - 19h00</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Sidi Slimane</span></div>
+                    <a href="https://www.google.com/maps/search/Sidi+Slimane" target="_blank" class="gps-btn">🧭 Ouvrir Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>🛣️ Sortie directe du port Tanger Med sur l'autoroute A5 vers Kénitra (Péage ~85 DH).</li>
+                    <li>🎉 Arrivée à la maison avant la nuit !</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- SECTION VOYAGE RETOUR -->
+        <div id="retour-tab" class="tab-content" style="display: none;">
+            
+            <h2 style="color: var(--accent-red); margin-bottom: 20px;">🔴 VOYAGE RETOUR : Sidi Slimane ➔ Perpignan (Conducteur SEUL)</h2>
+
+            <!-- RETOUR 1 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">1</span>
+                        <span class="stop-title">Départ de Sidi Slimane</span>
+                    </div>
+                    <span class="tag tag-orange">Fin Août - 16h00</span>
+                </div>
+                <ul class="action-list">
+                    <li>😴 <strong>Préparation :</strong> Faire une bonne sieste de 2h l'après-midi avant de partir.</li>
+                    <li>⛽ Faire le plein complet de gazole au Maroc.</li>
+                </ul>
+            </div>
+
+            <!-- RETOUR 2 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">2</span>
+                        <span class="stop-title">Port de Tanger Med (Embarquement Ferry)</span>
+                    </div>
+                    <span class="tag tag-green">Fin Août - Arrivée 18h00 / Ferry 20h00</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>À taper sur Google Maps :</strong> <span class="gps-text">Port Tanger Med</span></div>
+                </div>
+                <ul class="action-list">
+                    <li>🎟️ Enregistrement au guichet et embarquement sur le ferry de **20h00** (Tarif 196,00 €).</li>
+                </ul>
+            </div>
+
+            <!-- RETOUR 3 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">3</span>
+                        <span class="stop-title">Sortie Port d'Algésiras & Début de la Nuit au Frais</span>
+                    </div>
+                    <span class="tag tag-blue">Fin Août - 22h30</span>
+                </div>
+                <ul class="action-list">
+                    <li>🛣️ Sortie du port à 22h30 (heure espagnole). Conduite de nuit au frais vers Murcia.</li>
+                </ul>
+            </div>
+
+            <!-- RETOUR 4 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">4</span>
+                        <span class="stop-title">Station Campoejido Cuatro Vientos (A-7 Sortie 406 - Pause Sieste SEUL 24/24)</span>
+                    </div>
+                    <span class="tag tag-red">Fin Août - 02h30 ➔ 03h30</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>Lien Direct Google Maps :</strong> <span class="gps-text">Campoejido Cuatro Vientos</span></div>
+                    <a href="https://maps.app.goo.gl/ES3QnAKhdqoZxmLSA" target="_blank" class="gps-btn">🧭 Ouvrir la Station Exacte sur Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>😴 <strong>PAUSE SIESTE OBLIGATOIRE D'1 HEURE COMPLÈTE :</strong> Station ouverte 24h/24. Dormir 1h dans la 308 sur le parking station.</li>
+                    <li>💶 <strong>Paiement :</strong> Payer uniquement en espèces ou téléphone (Apple Pay).</li>
+                    <li>☕ Boire un grand café chaud et manger une barre avant de repartir.</li>
+                </ul>
+            </div>
+
+            <!-- RETOUR 5 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">5</span>
+                        <span class="stop-title">Station Plenergy Vinaròs II (N-340 - Plein Gazole & Petit-Déjeuner)</span>
+                    </div>
+                    <span class="tag tag-orange">Fin Août - 07h00</span>
+                </div>
+                <div class="gps-box">
+                    <div>📍 <strong>Lien Direct Google Maps :</strong> <span class="gps-text">Plenergy Vinaròs II</span></div>
+                    <a href="https://maps.app.goo.gl/FWzicjj1e9ZN3L3Q9" target="_blank" class="gps-btn">🧭 Ouvrir la Station Exacte sur Maps</a>
+                </div>
+                <ul class="action-list">
+                    <li>⛽ Completer le plein gazole au meilleur prix sur la N-340.</li>
+                    <li>🥐 Prendre un bon petit-déjeuner au lever du soleil.</li>
+                </ul>
+            </div>
+
+            <!-- RETOUR 6 -->
+            <div class="stop-card">
+                <div class="stop-card-header">
+                    <div>
+                        <span class="stop-num">6</span>
+                        <span class="stop-title">Arrivée chez toi à Perpignan !</span>
+                    </div>
+                    <span class="tag tag-green">Fin Août - 10h30 du matin</span>
+                </div>
+                <ul class="action-list">
+                    <li>🎉 Arrivée en pleine forme chez toi à Perpignan avant la chaleur de l'après-midi !</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- SECTION CHECKLIST PAPIERS ET VOITURES -->
+        <div id="checklist-tab" class="tab-content" style="display: none;">
+            <div class="stop-card" style="border-color: var(--accent-green);">
+                <h2 style="color: var(--accent-green); margin-bottom: 15px;">📋 Checklist Complète Papiers & Check-Up Peugeot 308</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Cochez chaque élément sur votre téléphone avant de fermer les valises et de démarrer la voiture !</p>
+
+                <h3 style="color: var(--accent-blue); margin-top: 20px; margin-bottom: 12px;">📄 1. Papiers & Documents d'Identité :</h3>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md); margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Mohammed BENDRISS :</strong> Passeport (QH1324854) + Titre de Séjour français.</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Hamza WAHIB (Ami) :</strong> Passeport (QA2835124 - <em>Valide jusqu'au 06/06/2028</em>) + Visa VLS-TS Étudiant + CNI (GA223377).</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Peugeot 308 (CX-720-KB) :</strong> Carte grise originale + Controle Technique valide.</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Assurance Auto :</strong> Carte verte d'assurance internationale couvrant l'Espagne et le Maroc (Case "MA" non rayée).</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0;">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Billet Ferry Imprimé :</strong> Confirmation Direct Ferries (Ref: <strong>DFP199205081</strong> / Armas: <strong>26153490</strong>).</div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent-orange); margin-top: 20px; margin-bottom: 12px;">🛠️ 2. Check-Up Mécanique Peugeot 308 (2013 e-HDi) :</h3>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md); margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Niveau d'Huile Moteur :</strong> Vérifier la jauge sous le capot (entre Min et Max).</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Liquide de Refroidissement :</strong> Remplir le vase d'expansion jusqu'au repère MAX.</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Pression des Pneus à Froid :</strong> 2.4 bars à l'avant / 2.5 bars à l'arrière (charge vacances) + Pression Roue de secours.</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Liquide Lave-Glace :</strong> Remplir le réservoir avec du liquide anti-moustiques.</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0;">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Équipements Obligatoires dans l'Habitacle :</strong> 2 gilets jaunes haute visibilité (sous les sièges) + 1 triangle de signalisation dans le coffre.</div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent-purple); margin-top: 20px; margin-bottom: 12px;">🎒 3. Bagages & Kit de Conduite de Nuit :</h3>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md);">
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Chargeurs Téléphones :</strong> Câbles USB + Prise allume-cigare pour la 308 (GPS Google Maps).</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Lunettes de Soleil :</strong> Pour la conduite de jour le long de la côte méditerranéenne.</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0;">
+                        <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent-green);">
+                        <div><strong>Liquide / Cash 💶 :</strong> Prévoir 100€ à 150€ en espèces pour les péages/pauses.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="ferry-tab" class="tab-content" style="display: none;">
+            <div class="stop-card" style="border-color: var(--accent-green);">
+                <h2 style="color: var(--accent-green); margin-bottom: 15px;">🎟️ Billet de Ferry Confirmé & Enregistré</h2>
+                
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; color: var(--text-muted);">Référence Direct Ferries :</td>
+                        <td style="padding: 10px; font-weight: 800; color: var(--accent-green);">DFP199205081</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; color: var(--text-muted);">Référence Naviera Armas :</td>
+                        <td style="padding: 10px; font-weight: 800; color: white;">26153490</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; color: var(--text-muted);">Traversée :</td>
+                        <td style="padding: 10px; font-weight: 700;">Algésiras ➔ Tanger Med (Navire *Volcán de Tamasite*)</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; color: var(--text-muted);">Date & Horaire Départ :</td>
+                        <td style="padding: 10px; font-weight: 700; color: var(--accent-orange);">Samedi 1er Août 2026 à 14h45</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; color: var(--text-muted);">Fermeture des Guichets :</td>
+                        <td style="padding: 10px; font-weight: 700; color: var(--accent-red);">13h45 DERNIER DÉLAI (Arriver vers 11h00-11h30)</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px; color: var(--text-muted);">Véhicule :</td>
+                        <td style="padding: 10px; font-weight: 700;">Peugeot 308 (Immatriculation : CX-720-KB)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; color: var(--text-muted);">Passagers :</td>
+                        <td style="padding: 10px; font-weight: 700;">Mohammed BENDRISS & Hamza WAHIB</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- SECTION SÉCURITÉ & ANALYSE DE RISQUES AP-7 -->
+        <div id="danger-tab" class="tab-content" style="display: none;">
+            <div class="stop-card" style="border-color: var(--accent-red);">
+                <h2 style="color: var(--accent-red); margin-bottom: 15px;">🚨 Analyse Criminologique de l'AP-7 & Protection Anti-Arnaques</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">L'autoroute AP-7 entre Perpignan et Algésiras compte plus de 2 600 vols par an ciblant en priorité les vacanciers MRE en transit. Voici l'analyse exacte des ruses et comment réagir.</p>
+
+                <h3 style="color: var(--accent-orange); margin-top: 20px; margin-bottom: 12px;">🕵️‍♂️ 1. Les 5 Arnaques Principales de A à Z :</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 25px;">
+                    <!-- ARNAQUE 1 -->
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md);">
+                        <span class="tag tag-red">1. Timo del Pinchazo (Pneu Saboté)</span>
+                        <h4 style="margin-top: 8px; font-size: 1rem; color: white;">Sabotage de Roue sur Aire de Repos</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Un rôdeur dégonfle discrètement votre pneu arrière droit pendant vos courses. Un véhicule complice vous suit, fait de grands gestes ("El plastico !"), et vous détrousse le sac pendant que vous inspectez la roue.</p>
+                    </div>
+
+                    <!-- ARNAQUE 2 -->
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md);">
+                        <span class="tag tag-orange">2. Choc / Rétroviseur Simulé</span>
+                        <h4 style="margin-top: 8px; font-size: 1rem; color: white;">Faux Accrochage avec Projectile</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Ils lancent un objet (balle de tennis/caillou) contre la carrosserie de la 308 pour créer un choc sonore, puis vous forcent à vous arrêter pour exiger 200€ à 490€ en liquide pour un prétendu rétroviseur cassé.</p>
+                    </div>
+
+                    <!-- ARNAQUE 3 -->
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md);">
+                        <span class="tag tag-purple">3. Les Faux Policiers en Civil</span>
+                        <h4 style="margin-top: 8px; font-size: 1rem; color: white;">Contrôle Factice de Drogue / Billets</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Voiture banalisée avec fausse plaque de police. Ils demandent à contrôler votre portefeuille pour "recherche de faux billets" et subtilisent des coupures en liquide par tour de passe-passe.</p>
+                    </div>
+
+                    <!-- ARNAQUE 4 -->
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md);">
+                        <span class="tag tag-red">4. Panneaux "FIRE" / "WARNING"</span>
+                        <h4 style="margin-top: 8px; font-size: 1rem; color: white;">Fausse Alerte d'Incendie Moteur</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Ils brandissent un carton "FIRE" par la vitre pour créer une panique. Vous sortez précipitamment sans fermer la voiture, et leur complice vide l'habitacle.</p>
+                    </div>
+
+                    <!-- ARNAQUE 5 -->
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 15px; border-radius: var(--radius-md);">
+                        <span class="tag tag-blue">5. Brouilleurs de Fréquence RF</span>
+                        <h4 style="margin-top: 8px; font-size: 1rem; color: white;">Piratage de la Fermeture Centralisée</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Un boîtier brouille le signal radio de votre clé sur le parking de la station. La 308 reste ouverte sans que vous le sachiez, permettant un vol sans effraction.</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent-green); margin-top: 20px; margin-bottom: 12px;">🛡️ 2. Protocole de Défense Absolue sur la Route :</h3>
+                <div style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--accent-green); padding: 18px; border-radius: 8px; margin-bottom: 25px;">
+                    <ol style="margin-left: 20px; color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
+                        <li><strong>1. Ignorer les signes extérieurs :</strong> Seuls les voyants du tableau de bord de la Peugeot 308 (pression pneus, température) font foi. Ne stoppez jamais sur la bande d'arrêt d'urgence pour les gestes d'un inconnu.</li>
+                        <li><strong>2. Vérification Manuelle des Poignées :</strong> Après avoir appuyé sur le bouton de la clé pour fermer la 308, tirez systématiquement sur la poignée pour vérifier que le brouilleur n'a pas bloqué la fermeture.</li>
+                        <li><strong>3. Filmer avec le téléphone :</strong> Si un véhicule suspect vous harcèle ou s'arrête près de vous, sortez votre téléphone et filmez ostensiblement leur visage et leur plaque d'immatriculation (les voleurs fuient immédiatement !).</li>
+                        <li><strong>4. Exiger la patrouille officielle :</strong> Face à de faux policiers en civil, refusez de donner votre portefeuille et exigez une patrouille en voiture de police officielle sérigraphiée.</li>
+                    </ol>
+                </div>
+
+                <h3 style="color: var(--accent-blue); margin-top: 20px; margin-bottom: 12px;">📞 3. Numéros d'Urgence & Assistance Marhaba :</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+                        <strong style="color: var(--accent-red);">🇪🇸 Urgence Police / Secours Espagne :</strong>
+                        <div style="font-size: 1.2rem; font-weight: 800; color: white; margin-top: 4px;">📞 112</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+                        <strong style="color: var(--accent-green);">🇲🇦 Marhaba Algésiras :</strong>
+                        <div style="font-size: 1rem; font-weight: 700; color: white; margin-top: 4px;">📞 00 34 631 419 658</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+                        <strong style="color: var(--accent-green);">🇲🇦 Marhaba Almería :</strong>
+                        <div style="font-size: 1rem; font-weight: 700; color: white; margin-top: 4px;">📞 00 34 632 086 009</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+                        <strong style="color: var(--accent-green);">🇲🇦 Marhaba Motril :</strong>
+                        <div style="font-size: 1rem; font-weight: 700; color: white; margin-top: 4px;">📞 00 34 632 014 577</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Feuille de Route Officielle conçue pour Mohammed & Hamza | Mis à jour le 29 Juillet 2026</p>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            const targetEl = document.getElementById(tabId);
+            if (targetEl) {
+                targetEl.style.display = 'block';
+            }
+            // Synchroniser la valeur du menu déroulant
+            const selectEl = document.getElementById('section-select');
+            if (selectEl && selectEl.value !== tabId) {
+                selectEl.value = tabId;
+            }
+        }
+    </script>
+</body>
+</html>
